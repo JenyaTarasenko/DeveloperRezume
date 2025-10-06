@@ -11,11 +11,17 @@ import Technology from '../../components/Technology/Technology';
 import JobSection from '../../components/JobSection/JobSection';
 import Footer from '../../components/Footer/Footer';
 import ContactForm from "../../components/ContactForm/ContactForm";
+import Login from "../../components/Login/Login";
+import Review from "../../components/Review/Review";
+import Register from "../../components/Register/Register";
+import FormReview from "../../components/FormReview/FormReview";
+import ReviewList from "../../components/ReviewList/ReviewList";
 
 
 
 
 function HomePage(){
+    // const userToken = "043ec2d669f2baa74a4cbcda03ade7953a57cb46"; 
     return(
         <>
         <Navbar />
@@ -34,7 +40,9 @@ function HomePage(){
         <JobSection />
         <ContactForm />
         <Footer />
-        
+        <ReviewList />
+        <FormReview />
+        {/* <Review  /> */}
         </>
     );
 }

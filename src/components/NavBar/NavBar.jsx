@@ -4,8 +4,9 @@ import { Link } from "react-router-dom";
 import logo from "../../assets/image/myLogo.svg";
 import { HashLink } from "react-router-hash-link";
 
+
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);  
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 text-white py-5 backdrop-blur-xl bg-black/30 border-b border-white shadow-2xl ">
@@ -21,8 +22,9 @@ const Navbar = () => {
         <ul className="hidden md:flex gap-10 text-xs font-light tracking-widest absolute left-1/2 transform -translate-x-1/2 font-jost uppercase">
           <li><Link to="/">About</Link></li>
           <li><Link to="/">Skills</Link></li>
-          <li><Link to="/">Contact</Link></li>
-          {/* <li><HashLink smooth to="/">About</HashLink></li> */}
+          <li><Link to="/register">Register</Link></li>
+          <li><Link to="/Login">Login</Link></li>
+          {isOpen && <Modal onClose={() => setIsOpen(false)} />}
         </ul>
 
         {/* Бургер справа (mobile) */}
@@ -37,12 +39,13 @@ const Navbar = () => {
       </div>
 
       {/* Меню на mobile */}
-      {isOpen && (
+      {isOpen  && (
         <ul className="md:hidden flex flex-col mt-10 gap-10 text-base font-light items-center">
             <li><Link to="/">About</Link></li>
-            <li><Link to="/">Skills</Link></li>
-            <li><Link to="/">Contact</Link></li>
-          {/* <li><Link to="/about">О мне</Link></li> */}
+            <li><Link to="skill/">Skills</Link></li>
+            <li><Link to="registration/">Skills</Link></li>
+            <li><Link to="comntact/">Contact</Link></li>
+           
         </ul>
       )}
     </nav>

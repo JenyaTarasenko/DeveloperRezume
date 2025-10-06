@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path, include
-from .views import ProjectsListAPIView, ProjectsListDetailView, ContactMessageView
+from .views import ProjectsListAPIView, ProjectsListDetailView, ContactMessageView, ReviewCreateView, ReviewListCreateView
 app_name = 'api'
 
 urlpatterns = [
@@ -12,5 +12,11 @@ urlpatterns = [
    # path('contact/', ClassMassegeCreateView.as_view(), name='contact')
    
    #форма связанная с почтой 
-   path('contact/', ContactMessageView.as_view(), name='contact')
+   path('contact/', ContactMessageView.as_view(), name='contact'),
+   
+   #отзывы юзеров
+   path("create/", ReviewCreateView.as_view(), name="review-create"),
+   
+   #список всех отзывов
+   path("review-list/", ReviewListCreateView.as_view(), name="review-list"),
 ] 

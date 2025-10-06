@@ -2,7 +2,7 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 
 console.log("BASE_URL:", import.meta.env.VITE_API_URL);
 
-
+//  список проектов
 export async function fetchProjects() {
     try {
       const response = await fetch(`${BASE_URL}projects/`);
@@ -14,6 +14,8 @@ export async function fetchProjects() {
     }
 }
 
+
+//  детальная берет слаг 
 export async function fetchProjectBySlug(slug) {
   try {
     const response = await fetch(`${BASE_URL}projects/${slug}/`);
@@ -25,6 +27,7 @@ export async function fetchProjectBySlug(slug) {
   }
 }
 
+// для формы форма связанна почтой
 export async function sendContactMessage(data) {
   try {
     const response = await fetch(`${BASE_URL}contact/`, {

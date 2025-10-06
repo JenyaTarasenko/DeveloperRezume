@@ -17,7 +17,6 @@ function MainSection(){
                     <div className='hidden md:block'>
                         <ButtonLights  link={telegramLink}/>
                     </div>
-
                 </div>
 
                 <div className="flex flex-col font-jost text-left ">

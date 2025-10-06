@@ -48,6 +48,10 @@ INSTALLED_APPS = [
 
     'corsheaders',
     'rest_framework', #DRF
+    
+    'rest_framework.authtoken',  # для токенов
+    'djoser',
+    
     'api.apps.ApiConfig', #app
 ]
 
@@ -185,9 +189,24 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # MODELTRANSLATION_DEFAULT_LANGUAGE = 'ru'  # язык по умолчанию
 
 
-
+#  все файлы находятся в .env
 EMAIL_HOST_USER = config("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = config("EMAIL_HOST_PASSWORD")
 EMAIL_HOST = config("EMAIL_HOST")
 EMAIL_PORT = config("EMAIL_PORT", cast=int)
 EMAIL_USE_TLS = config("EMAIL_USE_TLS", cast=bool)
+
+
+# аунтификация 
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    ],
+}
+
+DJOSER = {
+    "LOGIN_FIELD": "username"
+}

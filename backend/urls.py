@@ -17,6 +17,11 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('api.urls', namespace='api')),#app_name
     path("", TemplateView.as_view(template_name="base.html")),
+     
+    #  протестировать можно http://127.0.0.1:8001/api/auth/users/
+    path('api/auth/', include('djoser.urls')),
+    path('api/auth/', include('djoser.urls.jwt')),
+    path('api/auth/', include('djoser.urls.authtoken')),      # Получение токена (login/logout)
     
     # path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django-sitemap'),
 ]

@@ -44,6 +44,7 @@ dist-ssr/
 # === Editors & System ===
 .DS_Store
 .idea/
+.md
 .vscode/
 *.suo
 *.ntvs*

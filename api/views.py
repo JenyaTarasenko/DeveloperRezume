@@ -1,9 +1,9 @@
 
 
 from django.shortcuts import render
-from .serializers import ProjectsSerializer,ClassMassegeSerializer
-from rest_framework import generics
-from .models import Projects,ClassMassege
+from .serializers import ProjectsSerializer,ClassMassegeSerializer,ReviewSerializer
+from rest_framework import generics,permissions
+from .models import Projects,ClassMassege, Review
 from rest_framework.views import APIView
 from django.shortcuts import get_object_or_404
 from rest_framework.response import Response
@@ -53,6 +53,22 @@ class ContactMessageView(APIView):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return
 
+
+# коментарий
+class ReviewCreateView(generics.CreateAPIView):
+    queryset = Review.objects.all()
+    serializer_class = ReviewSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
+
+
+
+# коментарий список
+class ReviewListCreateView(generics.ListCreateAPIView):
+    queryset = Review.objects.all().order_by("-created_at")
+    serializer_class = ReviewSerializer
     
     
 
