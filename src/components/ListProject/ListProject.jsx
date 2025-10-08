@@ -19,7 +19,7 @@ function ListProject(){
 
     return(
         <>      
-            <div className="flex flex-wrap justify-center gap-6 p-6">
+            <div id="projects" className="flex flex-wrap justify-center gap-6 p-6">
             {projects.length === 0 ? (
                     <p>Нет проектов</p>
                  ) : (projects.map((project)=>(

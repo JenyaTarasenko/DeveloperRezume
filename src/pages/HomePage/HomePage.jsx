@@ -16,6 +16,8 @@ import Review from "../../components/Review/Review";
 import Register from "../../components/Register/Register";
 import FormReview from "../../components/FormReview/FormReview";
 import ReviewList from "../../components/ReviewList/ReviewList";
+import SocialFixed from "../../components/SocialFixed/SocialFixed";
+
 
 
 
@@ -41,6 +43,7 @@ function HomePage(){
         <ContactForm />
         <TextSection  subtitle="" title="Reviews" description="Your cool reviews 🧨 🧨 🧨" />
         <ReviewList />
+        <SocialFixed />
         <Footer />
    
         {/* <FormReview /> */}

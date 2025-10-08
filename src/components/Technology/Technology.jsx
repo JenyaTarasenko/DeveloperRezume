@@ -5,7 +5,7 @@ function Technology(){
     return(
 
         <>
-            <div className="flex lg:flex-row flex-col items-center justify-center mt-20 gap-5 ">
+            <div id="skills" className="flex lg:flex-row flex-col items-center justify-center mt-20 gap-5 ">
                 <img src={New} className="w-full max-w-[600px] h-auto object-cover" />
                 <div className="flex flex-col font-jost text-left max-w-[500px] items-start">
                     <h5 className="text-white text-3xl">Django & Backend Development</h5>

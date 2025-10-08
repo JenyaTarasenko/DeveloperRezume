@@ -5,7 +5,7 @@
 function JobSection(){
     return(
         <>
-            <div className="flex flex-row items-start justify-center gap-5 mt-20">
+            <div className="flex flex-row flex-wrap items-start justify-center gap-5 mt-20">
 
                 <div className="flex items-start flex-col font-jost w-[320px]">
                     <img src={Up}  className='w-[100px]'/>

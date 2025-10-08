@@ -8,12 +8,12 @@ function Footer(){
                 <div className="flex lg:flex-row flex-col font-jost justify-between gap-10 items-center px-3">
                        
                         <div className="flex flex-row gap-5">
-                            <ul className="flex flex-col  gap-3 text-xs text-white">
+                            {/* <ul className="flex flex-col  gap-3 text-xs text-white">
                                 <li>Home</li>
                                 <li>Works</li>
                                 <li>Skills</li>
                                 <li>Social</li>
-                            </ul>
+                            </ul> */}
                             <h6 className="text-white text-5xl uppercase sm:text-8xl text-left">Full stack<br />developer<br />Django React</h6>
                         </div>
                         <img src={FooterImage} />

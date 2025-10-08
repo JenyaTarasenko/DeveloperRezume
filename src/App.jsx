@@ -8,12 +8,17 @@ import HomePage from './pages/HomePage/HomePage';
 import TestEnvTest from './components/TesENV/TestENV';
 import RegistartionPage  from './pages/RegistrationPage/RegistrationPage';
 import LoginPage from './pages/LoginPage/LoginPage';
+import ScrollToTop from './components/ScrollToTop/ScrollToTop';
 
 function App() {
 
   return (
     <>
         <Router>
+          {/* для прокрутки всегда вверх страницы */}
+          <ScrollToTop />
+           {/* для прокрутки всегда вверх страницы */}
+
           <Routes>
             <Route path="/" element={<HomePage />} /> 
             <Route path="/projects/:slug" element={<DetailPage />} />

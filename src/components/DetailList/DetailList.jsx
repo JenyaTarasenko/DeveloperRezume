@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { fetchProjectBySlug } from '../../../src/utils/api';
 
 
+
 function DetailList(){
 
     const{slug}= useParams();
@@ -51,11 +52,39 @@ function DetailList(){
 
     return(
         <>
-            <div className='text-white mt-20'>
-                <img src={project.image_job} />
-                <p className='text-white'>{project.name}</p>
-                <p className='text-white'>{project.description}</p>
+            <div className='flex flex-row gap-5 justify-center mt-[100px] flex-wrap'>
+              <div className='flex flex-col text-left'>
+                <h1 className="text-white text-5xl uppercase sm:text-8xl max-w-[500px]">{project.name}</h1>
+                <h2 className='text-zinc-400 max-w-[400px] mt-5'>{project.description}</h2>
+                <div className='flex flex-col flex-wrap mt-10 gap-10'>
+                      {/* Карта 1 */}
+                      <div className="flex flex-row w-[320px] gap-5 font-jost items-center">
+                            <p className="text-red-600 text-5xl">100%</p>
+                            <h5 className="text-white text-left text-sm">
+                              I bring all projects to completion
+                            </h5>
+                        </div>
+
+                        {/* Карта 2 */}
+                        <div className="flex flex-row w-[320px] gap-5 font-jost items-center">
+                            <p className="text-red-600 text-5xl">24/7</p>
+                            <h5 className="text-white text-left text-sm">
+                              I am always in touch and ready to help.
+                            </h5>
+                        </div>
+
+                        {   /* Карта 3 */}
+                        <div className="flex flex-row w-[320px] gap-5 font-jost items-center">
+                            <p className="text-red-600 text-5xl">100%</p>
+                            <h5 className="text-white text-left text-sm">
+                              I complete all projects I work on on time.
+                            </h5>
+                        </div>
+                </div>
+              </div>
+              <img src={project.image_job} className="w-full max-w-[700px] h-auto px-1 md:px-10 object-cover "/>
             </div>
+            
         </>
     );
 }

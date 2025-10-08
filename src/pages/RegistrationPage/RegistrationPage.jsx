@@ -1,6 +1,7 @@
 import Navbar from "../../components/NavBar/NavBar";
 import Footer from "../../components/Footer/Footer";
 import Register from "../../components/Register/Register";
+import SocialFixed from "../../components/SocialFixed/SocialFixed";
 
 
 
@@ -10,6 +11,7 @@ const RegistrationPage  = () => {
         <>
             <Navbar />
             <Register />
+            <SocialFixed />
             <Footer />
         </>
     );

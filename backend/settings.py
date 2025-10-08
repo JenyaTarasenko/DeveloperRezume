@@ -4,35 +4,23 @@ from pathlib import Path
 from django.utils.translation import gettext_lazy as _
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+# хранит ключь в .env
+SECRET_KEY = config("SECRET_KEY")
 
 
-
-SECRET_KEY = 'django-insecure-l39ccv&1q&6p*!mju5%+a*be8wm%u^&h59t%69c1xaxd1w-y$m'
-
-
-
+# LOKAL
 DEBUG = True
 ALLOWED_HOSTS = ["*"]
 
 
+# SERVER берет из .env
+# DEBUG = config("DEBUG", default=False, cast=bool)
+# ALLOWED_HOSTS = config(
+#     "ALLOWED_HOSTS",
+#     default="",
+#     cast=lambda v: [s.strip() for s in v.split(",") if s]
+# )
 
-# DEBUG = False
-# ALLOWED_HOSTS = [
-#   'www.web-mars.com', 
-#   'web-mars.com', 
-#   'jDreamer.pythonanywhere.com'
-# ]
-
-
-# ALLOWED_HOSTS = [
-    
-#     'web-mars.com',
-#     'https://www.web-mars.com',
-#     'http://localhost:5173',
-#     '127.0.0.1', 
-#     'localhost',
-#     # # 'JenyaTarasenko.pythonanywhere.com',
-# ]
 
 INSTALLED_APPS = [
         

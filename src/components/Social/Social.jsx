@@ -5,7 +5,7 @@ function Social(){
 
     return(
         <>
-            <div className="flex flex-col items-center font-jost mt-20">
+            <div  id="social" className="flex flex-col items-center font-jost mt-20">
                 <h5 className="text-zinc-600 text-sm tracking-widest">communication and cooperation</h5>
                 <h6 className="text-red-600 text-5xl uppercase sm:text-8xl">My social<br />networks</h6>
                 <div className="flex flex-row gap-10 mt-20">
