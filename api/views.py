@@ -1,5 +1,5 @@
 
-
+from rest_framework.permissions import AllowAny
 from django.shortcuts import render
 from .serializers import ProjectsSerializer,ClassMassegeSerializer,ReviewSerializer
 from rest_framework import generics,permissions
@@ -36,7 +36,11 @@ class ProjectsListDetailView(RetrieveAPIView):
 #     serializer_class = ClassMassegeSerializer
 
 class ContactMessageView(APIView):
-       def post(self, request):
+    #из за авторизации через токен нужно добавить это чтобы было разрешено 
+    # всем пользователям оставлять сообщения 
+    permission_classes = [AllowAny] 
+      
+    def post(self, request):
         serializer = ClassMassegeSerializer(data=request.data)
         if serializer.is_valid():
             # Сохраняем сообщение в базу

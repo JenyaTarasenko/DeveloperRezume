@@ -1,10 +1,21 @@
 import React, { useEffect, useState } from "react";
+import Hard from '../../assets/image/hard.svg';
+import Person from '../../assets/image/person.svg';
+import './style.css';
+import Review from "../Review/Review";
 
 const BASE_URL = "http://127.0.0.1:8001/api/review-list/";
 
 export default function ReviewList() {
-  const [reviews, setReviews] = useState([]);
-  const [loading, setLoading] = useState(true);
+    // токен который берем после регистрации сохнаняем в 
+    // нужно сохранить форму для формы
+    //   const data = await response.json();
+    //   setToken(data.auth_token);
+    //   localStorage.setItem('authToken', data.auth_token);
+    const [token, setToken] = useState(localStorage.getItem("authToken") || null);
+
+    const [reviews, setReviews] = useState([]);
+    const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchReviews() {
@@ -23,27 +34,29 @@ export default function ReviewList() {
     fetchReviews();
   }, []);
 
-  if (loading) return <p className="text-center mt-5 text-white">Загрузка отзывов...</p>;
+  const addReview = (newReview) => {
+    setReviews(prev => [newReview, ...prev]);
+  };
+
+  if (loading) return <p className="text-center mt-5 text-white">Loading reviews...</p>;
 
   return (
-    <div className="max-w-2xl mx-auto mt-10 space-y-4">
-      <h2 className="text-center text-2xl font-semibold mb-4 text-white">Отзывы пользователей</h2>
-      {reviews.length === 0 ? (
-        <p className="text-center text-white">Отзывов пока нет.</p>
-      ) : (
-        reviews.map((review) => (
-          <div
-            key={review.id}
-            className="border border-gray-300 rounded-lg p-4 shadow-md bg-white/5"
-          >
-            <h3 className="text-lg font-semibold">{review.title}</h3>
-            <p className="text-gray-300 mt-1">{review.message}</p>
-            <div className="text-sm text-gray-400 mt-2">
-              Автор: {review.user || "Аноним"} • {new Date(review.created_at).toLocaleString()}
-            </div>
-          </div>
-        ))
-      )}
-    </div>
+    <>
+        <div className="flex flex-wrap justify-center gap-6 mt-20">
+            {reviews.length === 0 ? (<p className="text-center text-white">There are no reviews yet.</p>
+                ):(reviews.map((review) => (
+                <div key={review.id} className="flex flex-col w-[300px] h-[200px] border-white border-2">
+                    <img src={Person} className='w-[70px] p-2' loading="lazy" />                
+                    <h5 className="text-zinc-400 text-lg text-left mt-1 pl-2 w-[300px]">{review.title}</h5>
+                    <h6 className="text-zinc-600 text-sm text-left mt-5 pl-2 w-[250px] clamp">{review.message}</h6>
+                </div>
+
+            )))}
+        </div>
+        {/* форма должна приниматьтокен для авторизованых пользователей */}
+        <div className="mt-20">
+            <Review token={token} onAddReview={addReview}/>
+        </div>
+    </>
   );
 }

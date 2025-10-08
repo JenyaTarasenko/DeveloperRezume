@@ -84,6 +84,8 @@ export default function ContactForm() {
   });
 
   const [status, setStatus] = useState(null);
+  // логика для кнопки смена при отправки
+  const [clicked, setClicked] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -106,6 +108,12 @@ export default function ContactForm() {
     }
   };
 
+  // логика для смены цвета кнопки после отправки 
+  const handleClick = () => {
+    setClicked(true);
+
+  };
+
   return (
     <>
     <div className="flex flex-col items-center justify-center gap-5">
@@ -118,7 +126,7 @@ export default function ContactForm() {
         <input
           type="text"
           name="name"
-          placeholder="your name"
+          placeholder="Name"
           value={formData.name}
           onChange={handleChange}
           className="border p-2 rounded"
@@ -127,7 +135,7 @@ export default function ContactForm() {
         <input
           type="email"
           name="email"
-          placeholder="your email"
+          placeholder="Email"
           value={formData.email}
           onChange={handleChange}
           className="border p-2 rounded"
@@ -141,7 +149,15 @@ export default function ContactForm() {
           className="border p-2 rounded h-32"
           required
         />
-        <button type="submit" className="bg-red-600  text-white p-2 rounded">
+        <button 
+        type="submit" 
+        onClick={handleClick}
+
+           // className="bg-blue-500 text-white p-2 rounded">
+        className={`p-2 rounded text-white transition-colors duration-300 ${
+            clicked ? "bg-green-500" : "bg-blue-500"
+        }`}
+        >
             Send
         </button>
       </form>

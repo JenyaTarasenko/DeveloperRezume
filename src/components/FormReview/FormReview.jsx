@@ -44,9 +44,9 @@ export default function FormReview() {
   if (!userToken) {
     return (
       <div>
-        <h1>Отзывы</h1>
+        <h1>Reviews</h1>
         <p className="text-center  mt-4 text-white">
-          Вы должны войти в систему, чтобы оставить отзыв.
+          You must be logged in to leave a review.
         </p>
       </div>
     );

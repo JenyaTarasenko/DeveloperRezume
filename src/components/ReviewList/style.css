@@ -1,0 +1,7 @@
+.clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* ограничение на 3 строки */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }

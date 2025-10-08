@@ -39,9 +39,11 @@ function HomePage(){
         <TextSection  subtitle="Development experience" title="experience" description="Here are collected the latest places of work 🧨 🧨 🧨" />
         <JobSection />
         <ContactForm />
-        <Footer />
+        <TextSection  subtitle="" title="Reviews" description="Your cool reviews 🧨 🧨 🧨" />
         <ReviewList />
-        <FormReview />
+        <Footer />
+   
+        {/* <FormReview /> */}
         {/* <Review  /> */}
         </>
     );
