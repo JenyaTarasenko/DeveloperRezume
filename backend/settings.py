@@ -2,12 +2,12 @@
 from decouple import config
 from pathlib import Path
 from django.utils.translation import gettext_lazy as _
-from decouple import Config, RepositoryEnv
+# from decouple import Config, RepositoryEnv
 BASE_DIR = Path(__file__).resolve().parent.parent
 # хранит ключь в .env
 
 
-config = Config(RepositoryEnv('/home/JenyaTarasenko/DeveloperRezume/.env'))
+# config = Config(RepositoryEnv('/home/JenyaTarasenko/DeveloperRezume/.env'))
 # LOKAL
 # DEBUG = True
 # ALLOWED_HOSTS = ["*"]
