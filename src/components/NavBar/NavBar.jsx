@@ -84,8 +84,16 @@ const Navbar = () => {
       {/* Меню на mobile */}
       {isOpen  && (
         <ul className="md:hidden flex flex-col mt-10 gap-10 text-base font-light items-center">
-          <li><Link to="/">About</Link></li>
-          <li><Link to="/">Skills</Link></li>
+          <li><Link to="/">Home</Link></li>
+          <HashLink smooth to="/#skills" className={getLinkClass("/#skills")}>
+            Skills
+          </HashLink>
+          <HashLink smooth to="/#projects" className={getLinkClass("/#projects")}>
+            Projects
+          </HashLink>
+          <HashLink smooth to="/#social" className={getLinkClass("/#social")}>
+            Social
+          </HashLink>
           <li><Link to="/register">Register</Link></li>
           <li><Link to="/Login">Login</Link></li>
         </ul>
