@@ -2,17 +2,17 @@
 from decouple import config
 from pathlib import Path
 from django.utils.translation import gettext_lazy as _
-
+from decouple import Config, RepositoryEnv
 BASE_DIR = Path(__file__).resolve().parent.parent
 # хранит ключь в .env
-SECRET_KEY = config("SECRET_KEY")
 
 
+config = Config(RepositoryEnv('/home/JenyaTarasenko/DeveloperRezume/.env'))
 # LOKAL
 # DEBUG = True
 # ALLOWED_HOSTS = ["*"]
 
-
+SECRET_KEY = config("SECRET_KEY")
 # SERVER берет из .env
 DEBUG = config("DEBUG", default=False, cast=bool)
 ALLOWED_HOSTS = config(
