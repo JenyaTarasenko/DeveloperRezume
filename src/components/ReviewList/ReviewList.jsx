@@ -4,7 +4,7 @@ import Person from '../../assets/image/person.svg';
 import './style.css';
 import Review from "../Review/Review";
 
-const BASE_URL = "http://127.0.0.1:8001/api/review-list/";
+const BASE_URL = "https://jenyatarasenko.pythonanywhere.com/api/review-list/";
 
 export default function ReviewList() {
     // токен который берем после регистрации сохнаняем в 

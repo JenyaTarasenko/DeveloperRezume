@@ -220,7 +220,7 @@
   import React, { useState } from "react";
   import { useForm } from "react-hook-form";
   
-  const BASE_URL = "http://127.0.0.1:8001/api/";
+  const BASE_URL = "https://jenyatarasenko.pythonanywhere.com/api/";
   
   export default function Register() {
     const [serverMessage, setServerMessage] = useState("");

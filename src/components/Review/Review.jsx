@@ -77,7 +77,7 @@
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 
-const BASE_URL = "http://127.0.0.1:8001/api/";
+const BASE_URL = "https://jenyatarasenko.pythonanywhere.com/api/";
 
 export default function Review({ token }) {
   const [successMessage, setSuccessMessage] = useState("");
@@ -125,8 +125,10 @@ export default function Review({ token }) {
   };
 
   return (
+    <>
+    <h2 className="text-2xl font-bold mb-4 text-center text-white">Leave your review</h2>
     <div className="max-w-md mx-auto mt-12 border border-zinc-700 bg-zinc-900 p-6 rounded-lg shadow-lg text-white">
-      <h2 className="text-2xl font-bold mb-4 text-center">Leave your review</h2>
+      
 
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         {/* Название проекта */}
@@ -188,6 +190,8 @@ export default function Review({ token }) {
         </p>
       )}
     </div>
+    </>
+   
   );
 }
 
